@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schémas LADDER (Réseaux) — Vue Chariot &amp; Vue Bains | Mini-Projet M2 AII</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-space: #060a14;
+      --bg-panel: #0c1324;
+      --bg-card: #101a30;
+      --bg-svg: #070d1b;
+      --border: #1e2f52;
+      --text-main: #e8f0fe;
+      --text-muted: #93a7c8;
+      --cyan: #22d3ee;
+      --blue: #38bdf8;
+      --violet: #8b5cf6;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --amber: #f59e0b;
+      --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-space);
+      background-image:
+        radial-gradient(circle at 12% 6%, rgba(56, 189, 248, 0.12) 0%, transparent 36%),
+        radial-gradient(circle at 88% 10%, rgba(139, 92, 246, 0.14) 0%, transparent 38%);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.4rem 1.1rem 3.5rem;
+    }
+
+    /* En-tête Hero */
+    header.hero {
+      background: linear-gradient(145deg, rgba(16, 26, 48, 0.96), rgba(12, 19, 36, 0.96));
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--cyan);
+      border-radius: 16px;
+      padding: 1.65rem 1.8rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.25rem 0.68rem;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+    .badge.violet {
+      background: rgba(139, 92, 246, 0.15);
+      color: #c4b5fd;
+      border-color: rgba(139, 92, 246, 0.4);
+    }
+    .badge.emerald {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.38);
+    }
+
+    h1 {
+      font-size: clamp(1.35rem, 2.7vw, 1.9rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 0.45rem;
+      background: linear-gradient(90deg, #ffffff 0%, var(--blue) 55%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      max-width: 900px;
+    }
+
+    /* Boutons */
+    .btn {
+      background: linear-gradient(135deg, var(--blue), var(--violet));
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1.05rem;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    /* Navigation 3 onglets */
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.35rem;
+      background: rgba(12, 19, 36, 0.88);
+      padding: 0.48rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      position: sticky;
+      top: 0.55rem;
+      z-index: 40;
+      backdrop-filter: blur(10px);
+    }
+    nav.tabs button {
+      flex: 1;
+      min-width: 210px;
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    nav.tabs button:hover {
+      color: var(--text-main);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    nav.tabs button.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(139, 92, 246, 0.24));
+      border-color: var(--cyan);
+      color: #fff;
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.16);
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.22s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Carte de Réseau LADDER */
+    .network-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 1.25rem;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .network-card.energized {
+      border-color: var(--emerald);
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.22);
+    }
+
+    .network-head {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: 0.78rem 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .network-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #f8fafc;
+    }
+
+    .net-pill {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.18rem 0.58rem;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--blue), var(--violet));
+      color: #fff;
+    }
+
+    .test-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.32rem 0.7rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .test-toggle:hover {
+      background: rgba(16, 185, 129, 0.2);
+    }
+    .network-card.energized .test-toggle {
+      background: var(--emerald);
+      color: #060a14;
+      border-color: #6ee7b7;
+    }
+
+    .svg-container {
+      background: var(--bg-svg);
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      border-bottom: 1px solid rgba(30, 47, 82, 0.7);
+    }
+
+    .svg-container svg {
+      width: 100%;
+      min-width: 760px;
+      height: auto;
+      display: block;
+    }
+
+    .network-explain {
+      padding: 0.82rem 1.2rem;
+      font-size: 0.89rem;
+      color: var(--text-muted);
+    }
+    .network-explain strong { color: var(--text-main); }
+
+    code {
+      font-family: var(--font-mono);
+      background: rgba(6, 10, 20, 0.88);
+      color: var(--cyan);
+      padding: 0.12rem 0.36rem;
+      border-radius: 5px;
+      border: 1px solid rgba(34, 211, 238, 0.24);
+      font-size: 0.81rem;
+    }
+
+    /* Styles SVG LADDER */
+    .ld-rail { stroke: #38bdf8; stroke-width: 3.5; stroke-linecap: round; }
+    .ld-wire { stroke: #64748b; stroke-width: 2.3; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.25s, filter 0.25s; }
+    .ld-sym { stroke: #e2e8f0; stroke-width: 2.3; fill: none; stroke-linecap: round; transition: stroke 0.25s; }
+    .ld-box { fill: #0f172a; stroke: #8b5cf6; stroke-width: 2; transition: stroke 0.25s, fill 0.25s; }
+    .ld-lbl { fill: #f1f5f9; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 11.5px; font-weight: 700; text-anchor: middle; }
+    .ld-addr { fill: #22d3ee; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 10.5px; font-weight: 600; text-anchor: middle; }
+    .ld-sub { fill: #94a3b8; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 9.8px; text-anchor: middle; }
+    .ld-coil-txt { fill: #fde68a; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 11px; font-weight: 800; text-anchor: middle; }
+
+    /* État excité (Mode test / Surligner actif) */
+    .network-card.energized .ld-wire { stroke: #10b981; filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.8)); }
+    .network-card.energized .ld-sym { stroke: #22d3ee; }
+    .network-card.energized .ld-box { stroke: #10b981; fill: rgba(16, 185, 129, 0.14); }
+    .network-card.energized .ld-rail { stroke: #10b981; }
+
+    /* Tableaux I/O séparés */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      margin-bottom: 1.3rem;
+    }
+    .card h2 {
+      font-size: 1.18rem;
+      color: var(--cyan);
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid rgba(30, 47, 82, 0.8);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.4rem;
+      font-size: 0.86rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.78rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-panel);
+      color: var(--cyan);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:nth-child(even) td { background: rgba(255, 255, 255, 0.02); }
+    tr:hover td { background: rgba(56, 189, 248, 0.05); }
+
+    .type-in { color: #38bdf8; font-weight: 700; font-family: var(--font-mono); font-size: 0.8rem; }
+    .type-out { color: #6ee7b7; font-weight: 700; font-family: var(--font-mono); font-size: 0.8rem; }
+    .type-tmr { color: #c4b5fd; font-weight: 700; font-family: var(--font-mono); font-size: 0.8rem; }
+    .type-mem { color: #fcd34d; font-weight: 700; font-family: var(--font-mono); font-size: 0.8rem; }
+
+    footer {
+      text-align: center;
+      margin-top: 2.2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.83rem;
+    }
+
+    /* Impression PDF fond blanc */
+    @media print {
+      body { background: #ffffff !important; color: #111827 !important; }
+      .container { max-width: 100%; padding: 0; }
+      header.hero, .network-card, .card {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .network-head { background: #f1f5f9 !important; border-color: #cbd5e1 !important; }
+      .network-title { color: #0f172a !important; }
+      .svg-container { background: #ffffff !important; border-color: #cbd5e1 !important; }
+      h1 { -webkit-text-fill-color: #0f172a !important; color: #0f172a !important; background: none !important; }
+      nav.tabs, .btn, .test-toggle { display: none !important; }
+      .tab-panel { display: block !important; page-break-before: auto; }
+      .ld-rail { stroke: #0284c7 !important; }
+      .ld-wire, .ld-sym { stroke: #0f172a !important; filter: none !important; }
+      .ld-box { fill: #f8fafc !important; stroke: #4338ca !important; }
+      .ld-lbl { fill: #0f172a !important; }
+      .ld-addr { fill: #0369a1 !important; }
+      .ld-sub { fill: #475569 !important; }
+      .ld-coil-txt { fill: #b45309 !important; }
+      th { background: #e2e8f0 !important; color: #0f172a !important; }
+      code { background: #f1f5f9 !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- EN-TÊTE -->
+    <header class="hero">
+      <div class="hero-top">
+        <div class="badge-row">
+          <span class="badge">Schémas LADDER / CONT (SVG)</span>
+          <span class="badge violet">TIA Portal &amp; STEP 7</span>
+          <span class="badge emerald">Mini-Projet M2 AII</span>
+        </div>
+        <button type="button" class="btn" onclick="window.print()">Imprimer / Exporter PDF</button>
+      </div>
+      <h1>Schémas LADDER (Réseaux) — Vue Chariot &amp; Vue Bains</h1>
+      <p>
+        Représentation industrielle vectorielle (SVG) de chaque réseau LADDER (<strong>Contact / CONT</strong>),
+        strictement séparée entre la <strong>Vue Chariot (Réseaux 1 à 5)</strong>, la <strong>Vue Bains (Réseaux 1 à 8)</strong>
+        et les <strong>Tableaux I/O Séparés</strong>. Activez le bouton <strong>Mode test / Surligner actif</strong> sur chaque réseau
+        pour visualiser le passage du courant logique.
+      </p>
+    </header>
+
+    <!-- NAVIGATION 3 ONGLETS -->
+    <nav class="tabs" id="main-tabs">
+      <button type="button" class="active" onclick="openTab('tab-chariot', this)">1. Vue Chariot (Réseaux 1 à 5)</button>
+      <button type="button" onclick="openTab('tab-bains', this)">2. Vue Bains (Réseaux 1 à 8)</button>
+      <button type="button" onclick="openTab('tab-io', this)">3. Tableaux I/O Séparés</button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- ONGLET 1 : VUE CHARIOT (RÉSEAUX 1 À 5)                                -->
+    <!-- ===================================================================== -->
+    <section id="tab-chariot" class="tab-panel active">
+
+      <!-- RÉSEAU 1 CHARIOT -->
+      <article class="network-card" id="ch-r1">
+        <div class="network-head">
+          <div class="network-title">
+            <span class="net-pill">CHARIOT — RÉSEAU 1</span>
+            <span>Arrêt d'urgence &amp; Sécurité globale</span>
+          </div>
+          <button type="button" class="test-toggle" onclick="toggleNet('ch-r1', this)">⚡ Mode test / Surligner actif</button>
+        </div>
+        <div class="svg-container">
+          <svg viewBox="0 0 880 110" xmlns="http://www.w3.org/2000/svg">
+            <line class="ld-rail" x1="25" y1="12" x2="25" y2="98"/>
+            <line class="ld-rail" x1="855" y1="12" x2="855" y2="98"/>
+            <!-- Ligne principale -->
+            <line class="ld-wire" x1="25" y1="58" x2="210" y2="58"/>
+            <!-- Contact NO : AU I0.1 -->
+            <text class="ld-lbl" x="225" y="26">AU (Arrêt d'urg.)</text>
+            <text class="ld-addr" x="225" y="40">%I0.1</text>
+            <line class="ld-sym" x1="210" y1="45" x2="210" y2="71"/>
+            <line class="ld-sym" x1="240" y1="45" x2="240" y2="71"/>
+            <line class="ld-wire" x1="240" y1="58" x2="635" y2="58"/>
+            <!-- Bobine Mémento Sécu / Reset M0.7 -->
+            <text class="ld-lbl" x="655" y="26">M_Secu_Reset</text>
+            <text class="ld-addr" x="655" y="40">%M0.7</text>
+            <path class="ld-sym" d="M 642 45 A 16 16 0 0 0 642 71"/>
+            <path class="ld-sym" d="M 668 45 A 16 16 0 0 1 668 71"/>
+            <text class="ld-coil-txt" x="655" y="62">S</text>
+            <line class="ld-wire" x1="675" y1="58" x2="855" y2="58"/>
+          </svg>
+        </div>
+        <div class="network-explain">
+          <strong>Explication :</strong> L'appui sur le bouton d'arrêt d'urgence <code>AU (%I0.1)</code> active prioritairement le mémento de sécurité / réinitialisation <code>M_Secu_Reset (%M0.7)</code> qui force l'arrêt immédiat du moteur de translation et réinitialise le cycle.
+        </div>
+      </article>
+
+      <!-- RÉSEAU 2 CHARIOT -->
+      <article class="network-card" id="ch-r2">
+        <div class="network-head">
+          <div class="network-title">
+            <span class="net-pill">CHARIOT — RÉSEAU 2</span>
+            <span>Démarrage du cycle Chariot (Auto-maintien)</span>
+          </div>
+          <button type="button" class="test-toggle" onclick="toggleNet('ch-r2', this)">⚡ Mode test / Surligner actif</button>
+        </div>
+        <div class="svg-container">
+          <svg viewBox="0 0 880 170" xmlns="http://www.w3.org/2000/svg">
+            <line class="ld-rail" x1="25" y1="12" x2="25" y2="158"/>
+            <line class="ld-rail" x1="855" y1="12" x2="855" y2="158"/>
+            <!-- Branche haute : DCY -->
+            <line class="ld-wire" x1="25" y1="56" x2="130" y2="56"/>
+            <text class="ld-lbl" x="145" y="25">DCY</text>
+            <text class="ld-addr" x="145" y="39">%I0.0</text>
+            <line class="ld-sym" x1="130" y1="43" x2="130" y2="69"/>
+            <line class="ld-sym" x1="160" y1="43" x2="160" y2="69"/>
+            <line class="ld-wire" x1="160" y1="56" x2="235" y2="56"/>
+            <!-- Branche basse auto-maintien : M_En_Marche M0.0 -->
+            <line class="ld-wire" x1="75" y1="56" x2="75" y2="122"/>
+            <line class="ld-wire" x1="75" y1="122" x2="130" y2="122"/>
+            <text class="ld-lbl" x="145" y="92">M_En_Marche</text>
+            <text class="ld-addr" x="145" y="106">%M0.0</text>
+            <line class="ld-sym" x1="130" y1="109" x2="130" y2="135"/>
+            <line class="ld-sym" x1="160" y1="109" x2="160" y2="135"/>
+            <line class="ld-wire" x1="160" y1="122" x2="235" y2="122"/>
+            <line class="ld-wire" x1="235" y1="56" x2="235" y2="122"/>
+            <!-- Contact NC : FC I0.4 -->
+            <line class="ld-wire" x1="235" y1="56" x2="315" y2="56"/>
+            <text class="ld-lbl" x="330" y="25">FC (S1)</text>
+            <text class="ld-addr" x="330" y="39">%I0.4</text>
+            <line class="ld-sym" x1="315" y1="43" x2="315" y2="69"/>
+            <line class="ld-sym" x1="345" y1="43" x2="345" y2="69"/>
+            <line class="ld-sym" x1="320" y1="68" x2="340" y2="44"/>
+            <!-- Contact NC : AU I0.1 -->
+            <line class="ld-wire" x1="345" y1="56" x2="455" y2="56"/>
+            <text class="ld-lbl" x="470" y="25">AU</text>
+            <text class="ld-addr" x="470" y="39">%I0.1</text>
+            <line class="ld-sym" x1="455" y1="43" x2="455" y2="69"/>
+            <line class="ld-sym" x1="485" y1="43" x2="485" y2="69"/>
+            <line class="ld-sym" x1="460" y1="68" x2="480" y2="44"/>
+            <!-- Bobine M_En_Marche M0.0 -->
+            <line class="ld-wire" x1="485" y1="56" x2="635" y2="56"/>
+            <text class="ld-lbl" x="655" y="25">M_En_Marche</text>
+            <text class="ld-addr" x="655" y="39">%M0.0</text>
+            <path class="ld-sym" d="M 642 43 A 16 16 0 0 0 642 69"/>
+            <path class="ld-sym" d="M 668 43 A 16 16 0 0 1 668 69"/>
+            <line class="ld-wire" x1="675" y1="56" x2="855" y2="56"/>
+          </svg>
+        </div>
+        <div class="network-explain">
+          <strong>Explication :</strong> L'impulsion sur <code>DCY (%I0.0)</code> enclenche et auto-maintient <code>M_En_Marche (%M0.0)</code> tant que le capteur de fin de course <code>FC (%I0.4)</code> et l'arrêt d'urgence <code>AU (%I0.1)</code> ne sont pas activés.
+        </div>
+      </article>
+
+      <!-- RÉSEAU 3 CHARIOT -->
+      <article class="network-card" id="ch-r3">
+        <div class="network-head">
+          <div class="network-title">
+            <span class="net-pill">CHARIOT — RÉSEAU 3</span>
+            <span>Sélection Petite Vitesse (PV) — Démarrage &amp; Ralentissement</span>
+          </div>
+          <button type="button" class="test-toggle" onclick="toggleNet('ch-r3', this)">⚡ Mode test / Surligner actif</button>
+        </div>
+        <div class="svg-container">
+          <svg viewBox="0 0 880 170" xmlns="http://www.w3.org/2000/svg">
+            <line class="ld-rail" x1="25" y1="12" x2="25" y2="158"/>
+            <line class="ld-rail" x1="855" y1="12" x2="855" y2="158"/>
+            <!-- Contact commun M_En_Marche -->
+            <line class="ld-wire" x1="25" y1="56" x2="110" y2="56"/>
+            <text class="ld-lbl" x="125" y="25">M_En_Marche</text>
+            <text class="ld-addr" x="125" y="39">%M0.0</text>
+            <line class="ld-sym" x1="110" y1="43" x2="110" y2="69"/>
+            <line class="ld-sym" x1="140" y1="43" x2="140" y2="69"/>
+            <line class="ld-wire" x1="140" y1="56" x2="215" y2="56"/>
+            <!-- Branche haute : !GV (Démarrage) -->
+            <line class="ld-wire" x1="215" y1="56" x2="295" y2="56"/>
+            <text class="ld-lbl" x="310" y="25">GV (Démarrage)</text>
+            <text class="ld-addr" x="310" y="39">%I0.2</text>
+            <line class="ld-sym" x1="295" y1="43" x2="295" y2="69"/>
+            <line class="ld-sym" x1="325" y1="43" x2="325" y2="69"/>
+            <line class="ld-sym" x1="300" y1="68" x2="320" y2="44"/>
+            <line class="ld-wire" x1="325" y1="56" x2="465" y2="56"/>
+            <!-- Branche basse : PV & !FC (Ralentissement) -->
+            <line class="ld-wire" x1="215" y1="56" x2="215" y2="122"/>
+            <line class="ld-wire" x1="215" y1="122" x2="270" y2="122"/>
+            <text class="ld-lbl" x="285" y="92">PV (Ralent.)</text>
+            <text class="ld-addr" x="285" y="106">%I0.3</text>
+            <line class="ld-sym" x1="270" y1="109" x2="270" y2="135"/>
+            <line class="ld-sym" x1="300" y1="109" x2="300" y2="135"/>
+            <line class="ld-wire" x1="300" y1="122" x2="365" y2="122"/>
+            <text class="ld-lbl" x="380" y="92">FC</text>
+            <text class="ld-addr" x="380" y="106">%I0.4</text>
+            <line class="ld-sym" x1="365" y1="109" x2="365" y2="135"/>
+            <line class="ld-sym" x1="395" y1="109" x2="395" y2="135"/>
+            <line class="ld-sym" x1="370" y1="134" x2="390" y2="110"/>
+            <line class="ld-wire" x1="395" y1="122" x2="465" y2="122"/>
+            <line class="ld-wire" x1="465" y1="56" x2="465" y2="122"/>
+            <!-- Bobine Q0.1 Consigne_PV -->
+            <line class="ld-wire" x1="465" y1="56" x2="635" y2="56"/>
+            <text class="ld-lbl" x="655" y="25">Consigne_PV</text>
+            <text class="ld-addr" x="655" y="39">%Q0.1</text>
+            <path class="ld-sym" d="M 642 43 A 16 16 0 0 0 642 69"/>
+            <path class="ld-sym" d="M 668 43 A 16 16 0 0 1 668 69"/>
+            <line class="ld-wire" x1="675" y1="56" x2="855" y2="56"/>
+          </svg>
+        </div>
+        <div class="network-explain">
+          <strong>Explication :</strong> La petite vitesse <code>Consigne_PV (%Q0.1)</code> est active lorsque le chariot est en marche <strong>avant</strong> le capteur <code>GV (%I0.2)</code> (démarrage), ou <strong>après</strong> le capteur <code>PV (%I0.3)</code> jusqu'à <code>FC (%I0.4)</code> (ralentissement).
+        </div>
+      </article>
+
+      <!-- RÉSEAU 4 CHARIOT -->
+      <article class="network-card" id="ch-r4">
+        <div class="network-head">
+          <div class="network-title">
+            <span class="net-pill">CHARIOT — RÉSEAU 4</span>
+            <span>Sélection Grande Vitesse (GV) — Entre GV et PV</span>
+          </div>
+          <button type="button" class="test-toggle" onclick="toggleNet('ch-r4', this)">⚡ Mode test / Surligner actif</button>
+        </div>
+        <div class="svg-container">
+          <svg viewBox="0 0 880 110" xmlns="http://www.w3.org/2000/svg">
+            <line class="ld-rail" x1="25" y1="12" x2="25" y2="98"/>
+            <line class="ld-rail" x1="855" y1="12" x2="855" y2="98"/>
+            <line class="ld-wire" x1="25" y1="58" x2="120" y2="58"/>
+            <!-- M_En_Marche -->
+            <text class="ld-lbl" x="135" y="26">M_En_Marche</text>
+            <text class="ld-addr" x="135" y="40">%M0.0</text>
+            <line class="ld-sym" x1="120" y1="45" x2="120" y2="71"/>
+            <line class="ld-sym" x1="150" y1="45" x2="150" y2="71"/>
+            <!-- GV NO -->
+            <line class="ld-wire" x1="150" y1="58" x2="275" y2="58"/>
+            <text class="ld-lbl" x="290" y="26">GV (Zone GV)</text>
+            <text class="ld-addr" x="290" y="40">%I0.2</text>
+            <line class="ld-sym" x1="275" y1="45" x2="275" y2="71"/>
+            <line class="ld-sym" x1="305" y1="45" x2="305" y2="71"/>
+            <!-- PV NC -->
+            <line class="ld-wire" x1="305" y1="58" x2="430" y2="58"/>
+            <text class="ld-lbl" x="445" y="26">PV (Avant ralent.)</text>
+            <text class="ld-addr" x="445" y="40">%I0.3</text>
+            <line class="ld-sym" x1="430" y1="45" x2="430" y2="71"/>
+            <line class="ld-sym" x1="460" y1="45" x2="460" y2="71"/>
+            <line class="ld-sym" x1="435" y1="70" x2="455" y2="46"/>
+            <!-- Bobine Q0.2 Consigne_GV -->
+            <line class="ld-wire" x1="460" y1="58" x2="635" y2="58"/>
+            <text class="ld-lbl" x="655" y="26">Consigne_GV</text>
+            <text class="ld-addr" x="655" y="40">%Q0.2</text>
+            <path class="ld-sym" d="M 642 45 A 16 16 0 0 0 642 71"/>
+            <path class="ld-sym" d="M 668 45 A 16 16 0 0 1 668 71"/>
+            <line class="ld-wire" x1="675" y1="58" x2="855" y2="58"/>
+          </svg>
+        </div>
+        <div class="network-explain">
+          <strong>Explication :</strong> La grande vitesse <code>Consigne_GV (%Q0.2)</code> s'enclenche dès le franchissement de <code>GV (%I0.2)</code> et se désactive au passage devant <code>PV (%I0.3)</code>.
+        </div>
+      </article>
+
+      <!-- RÉSEAU 5 CHARIOT -->
+      <article class="network-card" id="ch-r5">
+        <div class="network-head">
+          <div class="network-title">
+            <span class="net-pill">CHARIOT — RÉSEAU 5</span>
+            <span>Commande Moteur de translation &amp; Voyants Vert / Rouge</span>
+          </div>
+          <button type="button" class="test-toggle" onclick="toggleNet('ch-r5', this)">⚡ Mode test / Surligner actif</button>
+        </div>
+        <div class="svg-container">
+          <svg viewBox="0 0 880 185" xmlns="http://www.w3.org/2000/svg">
+            <line class="ld-rail" x1="25" y1="12" x2="25" y2="173"/>
+            <line class="ld-rail" x1="855" y1="12" x2="855" y2="173"/>
+            <!-- Branche 1 : M_En_Marche -> Q0.0 & Q0.3 -->
+            <line class="ld-wire" x1="25" y1="48" x2="180" y2="48"/>
+            <text class="ld-lbl" x="195" y="19">M_En_Marche</text>
+            <text class="ld-addr" x="195" y="33">%M0.0</text>
+            <line class="ld-sym" x1="180" y1="36" x2="180" y2="60"/>
+            <line class="ld-sym" x1="210" y1="36" x2="210" y2="60"/>
+            <line class="ld-wire" x1="210" y1="48" x2="635" y2="48"/>
+            <text class="ld-lbl" x="655" y="19">Moteur_Chariot</text>
+            <text class="ld-addr" x="655" y="33">%Q0.0</text>
+            <path class="ld-sym" d="M 642 36 A 14 14 0 0 0 642 60"/>
+            <path class="ld-sym" d="M 668 36 A 14 14 0 0 1 668 60"/>
+            <line class="ld-wire" x1="675" y1="48" x2="855" y2="48"/>
+            <!-- Dérivation Q0.3 Voyant_Vert -->
+            <line class="ld-wire" x1="480" y1="48" x2="480" y2="96"/>
+            <line class="ld-wire" x1="480" y1="96" x2="635" y2="96"/>
+            <text class="ld-lbl" x="655" y="69">Voyant_Vert</text>
+            <text class="ld-addr" x="655" y="83">%Q0.3</text>
+            <path class="ld-sym" d="M 642 84 A 14 14 0 0 0 642 108"/>
+            <path class="ld-sym" d="M 668 84 A 14 14 0 0 1 668 108"/>
+            <line class="ld-wire" x1="675" y1="96" x2="855" y2="96"/>
+            <!-- Branche 2 : !M_En_Marche -> Q0.4 Voyant_Rouge -->
+            <line class="ld-wire" x1="25" y1="146" x2="180" y2="146"/>
+            <text class="ld-lbl" x="195" y="117">M_En_Marche</text>
+            <text class="ld-addr" x="195" y="131">%M0.0</text>
+            <line class="ld-sym" x1="180" y1="134" x2="180" y2="158"/>
+            <line class="ld-sym" x1="210" y1="134" x2="210" y2="158"/>
+            <line class="ld-sym" x1="185" y1="157" x2="205" y2="135"/>
+            <line class="ld-wire" x1="210" y1="146" x2="635" y2="146"/>
+            <text class="ld-lbl" x="655" y="117">Voyant_Rouge</text>
+            <text class="ld-addr" x="655" y="131">%Q0.4</text>
+            <path class="ld-sym" d="M 642 134 A 14 14 0 0 0 642 158"/>
+            <path class="ld-sym" d="M 668 134 A 14 14 0 0 1 668 158"/>
+            <line class="ld-wire" x1="675" y1="146" x2="855" y2="146"/>
+          </svg>
+        </div>
+        <div class="network-explain">
+          <strong>Explication :</strong> Lorsque <code>M_En_Marche (%M0.0)</code> est actif, le moteur <code>%Q0.0</code> tourne et le voyant vert <code>%Q0.3</code> s'allume. À l'arrêt, le contact fermé <code>!M_En_Marche</code> allume le voyant rouge <code>%Q0.4</code>.
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ONGLET 2 : VUE BAINS (RÉSEAUX 1 À 8)                                  -->
+    <!-- ===================================================================== -->
+    <section id="tab-bains" class="tab-panel">
+
+      <!-- RÉSEAU 1 BAINS -->
+      <article class="network-card" id="bn-r1">
+        <div class="network-head">
+          <div class="network-title">
+            <span class="net-pill">BAINS — RÉSEAU 1</span>
+            <span>Initialisation Étape X0 &amp; Déclenchement sur arrivée Chariot (FC) → X1</span>
+          </div>
+          <button type="button" class="test-toggle" onclick="toggleNet('bn-r1', this)">⚡ Mode test / Surligner actif</button>
+        </div>
+        <div class="svg-container">
+          <svg viewBox="0 0 880 115" xmlns="http://www.w3.org/2000/svg">
+            <line class="ld-rail" x1="25" y1="12" x2="25" y2="103"/>
+            <line class="ld-rail" x1="855" y1="12" x2="855" y2="103"/>
+            <line class="ld-wire" x1="25" y1="58" x2="95" y2="58"/>
+            <!-- S1 I1.0 -->
+            <text class="ld-lbl" x="110" y="26">S1</text><text class="ld-addr" x="110" y="40">%I1.0</text>
+            <line class="ld-sym" x1="95" y1="45" x2="95" y2="71"/><line class="ld-sym" x1="125" y1="45" x2="125" y2="71"/>
+            <line class="ld-wire" x1="125" y1="58" x2="205" y2="58"/>
+            <!-- S8 I1.7 -->
+            <text class="ld-lbl" x="220" y="26">S8 (Basse)</text><text class="ld-addr" x="220" y="40">%I1.7</text>
+            <line class="ld-sym" x1="205" y1="45" x2="205" y2="71"/><line class="ld-sym" x1="235" y1="45" x2="235" y2="71"/>
+            <line class="ld-wire" x1="235" y1="58" x2="320" y2="58"/>
+            <!-- !AU I0.1 -->
+            <text class="ld-lbl" x="335" y="26">AU</text><text class="ld-addr" x="335" y="40">%I0.1</text>
+            <line class="ld-sym" x1="320" y1="45" x2="320" y2="71"/><line class="ld-sym" x1="350" y1="45" x2="350" y2="71"/><line class="ld-sym" x1="325" y1="70" x2="345" y2="46"/>
+            <line class="ld-wire" x1="350" y1="58" x2="435" y2="58"/>
+            <!-- FC I0.4 -->
+            <text class="ld-lbl" x="450" y="26">FC (Chariot)</text><text class="ld-addr" x="450" y="40">%I0.4</text>
+            <line class="ld-sym" x1="435" y1="45" x2="435" y2="71"/><line class="ld-sym" x1="465" y1="45" x2="465" y2="71"/>
+            <line class="ld-wire" x1="465" y1="58" x2="635" y2="58"/>
+            <!-- Bobine SET X1 -->
+            <text class="ld-lbl" x="655" y="26">X1 (MLH S1)</text><text class="ld-addr" x="655" y="40">%M1.1</text>
+            <path class="ld-sym" d="M 642 45 A 16 16 0 0 0 642 71"/><path class="ld-sym" d="M 668 45 A 16 16 0 0 1 668 71"/>
+            <text class="ld-coil-txt" x="655" y="62">S</text>
+            <line class="ld-wire" x1="675" y1="58" x2="855" y2="58"/>
+          </svg>
+        </div>
+        <div class="network-explain">
+          <strong>Explication :</strong> Quand le palonnier est au repos en <code>S1 (%I1.0)</code> position basse <code>S8 (%I1.7)</code> sans arrêt d'urgence, l'arrivée du chariot sur <code>FC (%I0.4)</code> active l'étape <code>X1 (%M1.1)</code> qui lance la montée <code>MLH</code>.
+        </div>
+      </article>
+
+      <!-- RÉSEAU 2 BAINS -->
+      <article class="network-card" id="bn-r2">
+        <div class="network-head">
+          <div class="network-title">
+            <span class="net-pill">BAINS — RÉSEAU 2</span>
+            <span>Déplacement vers Décapage S2 (MDD → S2 → Descente MLB → S8)</span>
+          </div>
+          <button type="button" class="test-toggle" onclick="toggleNet('bn-r2', this)">⚡ Mode test / Surligner actif</button>
+        </div>
+        <div class="svg-container">
+          <svg viewBox="0 0 880 155" xmlns="http://www.w3.org/2000/svg">
+            <line class="ld-rail" x1="25" y1="12" x2="25" y2="143"/>
+            <line class="ld-rail" x1="855" y1="12" x2="855" y2="143"/>
+            <!-- Ligne 1 : X1 & S7 -> SET X2 (MDD) -->
+            <line class="ld-wire" x1="25" y1="48" x2="145" y2="48"/>
+            <text class="ld-lbl" x="160" y="19">X1</text><text class="ld-addr" x="160" y="33">%M1.1</text>
+            <line class="ld-sym" x1="145" y1="36" x2="145" y2="60"/><line class="ld-sym" x1="175" y1="36" x2="175" y2="60"/>
+            <line class="ld-wire" x1="175" y1="48" x2="310" y2="48"/>
+            <text class="ld-lbl" x="325" y="19">S7 (Haute)</text><text class="ld-addr" x="325" y="33">%I1.6</text>
+            <line class="ld-sym" x1="310" y1="36" x2="310" y2="60"/><line class="ld-sym" x1="340" y1="36" x2="340" y2="60"/>
+            <line class="ld-wire" x1="340" y1="48" x2="635" y2="48"/>
+            <text class="ld-lbl" x="655" y="19">X2 (MDD→S2)</text><text class="ld-addr" x="655" y="33">%M1.2</text>
+            <path class="ld-sym" d="M 642 36 A 14 14 0 0 0 642 60"/><path class="ld-sym" d="M 668 36 A 14 14 0 0 1 668 60"/>
+            <text class="ld-coil-txt" x="655" y="52">S</text>
+            <line class="ld-wire" x1="675" y1="48" x2="855" y2="48"/>
+            <!-- Ligne 2 : X2 & S2 -> SET X3 (MLB) -->
+            <line class="ld-wire" x1="25" y1="114" x2="145" y2="114"/>
+            <text class="ld-lbl" x="160" y="85">X2</text><text class="ld-addr" x="160" y="99">%M1.2</text>
+            <line class="ld-sym" x1="145" y1="102" x2="145" y2="126"/><line class="ld-sym" x1="175" y1="102" x2="175" y2="126"/>
+            <line class="ld-wire" x1="175" y1="114" x2="310" y2="114"/>
+            <text class="ld-lbl" x="325" y="85">S2 (Décap.)</text><text class="ld-addr" x="325" y="99">%I1.1</text>
+            <line class="ld-sym" x1="310" y1="102" x2="310" y2="126"/><line class="ld-sym" x1="340" y1="102" x2="340" y2="126"/>
+            <line class="ld-wire" x1="340" y1="114" x2="635" y2="114"/>
+            <text class="ld-lbl" x="655" y="85">X3 (MLB S2)</text><text class="ld-addr" x="655" y="99">%M1.3</text>
+            <path class="ld-sym" d="M 642 102 A 14 14 0 0 0 642 126"/><path class="ld-sym" d="M 668 102 A 14 14 0 0 1 668 126"/>
+            <text class="ld-coil-txt" x="655" y="118">S</text>
+            <line class="ld-wire" x1="675" y1="114" x2="855" y2="114"/>
+          </svg>
+        </div>
+        <div class="network-explain">
+          <strong>Explication :</strong> En position haute <code>S7 (%I1.6)</code>, le palonnier se déplace à droite (<code>MDD</code>) jusqu'au bain de décapage <code>S2 (%I1.1)</code>, puis passe en descente <code>MLB</code> (étape <code>X3</code>).
+        </div>
+      </article>
+
+      <!-- RÉSEAU 3 BAINS -->
+      <article class="network-card" id="bn-r3">
+        <div class="network-head">
+          <div class="network-title">
+            <span class="net-pill">BAINS — RÉSEAU 3</span>
+            <span>Temporisation T2 Décapage (TON) → Montée X4 (MLH → S7)</span>
+          </div>
+          <button type="button" class="test-toggle" onclick="toggleNet('bn-r3', this)">⚡ Mode test / Surligner actif</button>
+        </div>
+        <div class="svg-container">
+          <svg viewBox="0 0 880 135" xmlns="http://www.w3.org/2000/svg">
+            <line class="ld-rail" x1="25" y1="12" x2="25" y2="123"/>
+            <line class="ld-rail" x1="855" y1="12" x2="855" y2="123"/>
+            <line class="ld-wire" x1="25" y1="56" x2="115" y2="56"/>
+            <!-- X3 -->
+            <text class="ld-lbl" x="130" y="25">X3</text><text class="ld-addr" x="130" y="39">%M1.3</text>
+            <line class="ld-sym" x1="115" y1="43" x2="115" y2="69"/><line class="ld-sym" x1="145" y1="43" x2="145" y2="69"/>
+            <line class="ld-wire" x1="145" y1="56" x2="235" y2="56"/>
+            <!-- S8 -->
+            <text class="ld-lbl" x="250" y="25">S8 (Basse)</text><text class="ld-addr" x="250" y="39">%I1.7</text>
+            <line class="ld-sym" x1="235" y1="43" x2="235" y2="69"/><line class="ld-sym" x1="265" y1="43" x2="265" y2="69"/>
+            <line class="ld-wire" x1="265" y1="56" x2="365" y2="56"/>
+            <!-- Bloc TON T2 -->
+            <rect class="ld-box" x="365" y="24" width="140" height="82" rx="6"/>
+            <text class="ld-lbl" x="435" y="46">TON — T2</text>
+            <text class="ld-sub" x="435" y="64">DB2 (Décapage)</text>
+            <text class="ld-addr" x="435" y="84">PT = T#10s</text>
+            <text class="ld-sub" x="382" y="60" text-anchor="start">IN</text>
+            <text class="ld-sub" x="488" y="60" text-anchor="end">Q</text>
+            <!-- Sortie Q -> SET X4 -->
+            <line class="ld-wire" x1="505" y1="56" x2="635" y2="56"/>
+            <text class="ld-lbl" x="655" y="25">X4 (MLH S2)</text><text class="ld-addr" x="655" y="39">%M1.4</text>
+            <path class="ld-sym" d="M 642 43 A 16 16 0 0 0 642 69"/><path class="ld-sym" d="M 668 43 A 16 16 0 0 1 668 69"/>
+            <text class="ld-coil-txt" x="655" y="60">S</text>
+            <line class="ld-wire" x1="675" y1="56" x2="855" y2="56"/>
+          </svg>
+        </div>
+        <div class="network-explain">
+          <strong>Explication :</strong> Dès que le palonnier atteint <code>S8 (%I1.7)</code> dans le bain de décapage, la temporisation <code>TON T2</code> s'écoule puis active <code>X4</code> pour remonter les pièces jusqu'à <code>S7</code>.
+        </div>
+      </article>
+
+      <!-- RÉSEAU 4 BAINS -->
+      <article class="network-card" id="bn-r4">
+        <div class="network-head">
+          <div class="network-title">
+            <span class="net-pill">BAINS — RÉSEAU 4</span>
+            <span>Séquence Rinçage 1 (S3) &amp; Temporisation T3</span>
+          </div>
+          <button type="button" class="test-toggle" onclick="toggleNet('bn-r4', this)">⚡ Mode test / Surligner actif</button>
+        </div>
+        <div class="svg-container">
+          <svg viewBox="0 0 880 130" xmlns="http://www.w3.org/2000/svg">
+            <line class="ld-rail" x1="25" y1="12" x2="25" y2="118"/>
+            <line class="ld-rail" x1="855" y1="12" x2="855" y2="118"/>
+            <line class="ld-wire" x1="25" y1="56" x2="105" y2="56"/>
+            <text class="ld-lbl" x="120" y="25">X4 · S7</text><text class="ld-addr" x="120" y="39">%I1.6</text>
+            <line class="ld-sym" x1="105" y1="43" x2="105" y2="69"/><line class="ld-sym" x1="135" y1="43" x2="135" y2="69"/>
+            <line class="ld-wire" x1="135" y1="56" x2="225" y2="56"/>
+            <text class="ld-lbl" x="240" y="25">S3 (Rinc. 1)</text><text class="ld-addr" x="240" y="39">%I1.2</text>
+            <line class="ld-sym" x1="225" y1="43" x2="225" y2="69"/><line class="ld-sym" x1="255" y1="43" x2="255" y2="69"/>
+            <line class="ld-wire" x1="255" y1="56" x2="365" y2="56"/>
+            <rect class="ld-box" x="365" y="24" width="140" height="78" rx="6"/>
+            <text class="ld-lbl" x="435" y="46">TON — T3</text>
+            <text class="ld-sub" x="435" y="64">DB3 (Rinçage 1)</text>
+            <text class="ld-addr" x="435" y="84">PT = T#5s</text>
+            <line class="ld-wire" x1="505" y1="56" x2="635" y2="56"/>
+            <text class="ld-lbl" x="655" y="25">X5 (MLH S3)</text><text class="ld-addr" x="655" y="39">%M1.5</text>
+            <path class="ld-sym" d="M 642 43 A 16 16 0 0 0 642 69"/><path class="ld-sym" d="M 668 43 A 16 16 0 0 1 668 69"/>
+            <text class="ld-coil-txt" x="655" y="60">S</text>
+            <line class="ld-wire" x1="675" y1="56" x2="855" y2="56"/>
+          </svg>
+        </div>
+        <div class="network-explain">
+          <strong>Explication :</strong> Enchaîne <code>MDD</code> jusqu'à <code>S3 (%I1.2)</code>, descente <code>MLB</code> jusqu'à <code>S8</code>, temporisation <code>TON T3</code> puis remontée <code>MLH</code> jusqu'à <code>S7</code>.
+        </div>
+      </article>
+
+      <!-- RÉSEAU 5 BAINS -->
+      <article class="network-card" id="bn-r5">
+        <div class="network-head">
+          <div class="network-title">
+            <span class="net-pill">BAINS — RÉSEAU 5</span>
+            <span>Séquence Étamage (S4) &amp; Temporisation T1</span>
+          </div>
+          <button type="button" class="test-toggle" onclick="toggleNet('bn-r5', this)">⚡ Mode test / Surligner actif</button>
+        </div>
+        <div class="svg-container">
+          <svg viewBox="0 0 880 130" xmlns="http://www.w3.org/2000/svg">
+            <line class="ld-rail" x1="25" y1="12" x2="25" y2="118"/>
+            <line class="ld-rail" x1="855" y1="12" x2="855" y2="118"/>
+            <line class="ld-wire" x1="25" y1="56" x2="105" y2="56"/>
+            <text class="ld-lbl" x="120" y="25">X5 · S7</text><text class="ld-addr" x="120" y="39">%I1.6</text>
+            <line class="ld-sym" x1="105" y1="43" x2="105" y2="69"/><line class="ld-sym" x1="135" y1="43" x2="135" y2="69"/>
+            <line class="ld-wire" x1="135" y1="56" x2="225" y2="56"/>
+            <text class="ld-lbl" x="240" y="25">S4 (Étamage)</text><text class="ld-addr" x="240" y="39">%I1.3</text>
+            <line class="ld-sym" x1="225" y1="43" x2="225" y2="69"/><line class="ld-sym" x1="255" y1="43" x2="255" y2="69"/>
+            <line class="ld-wire" x1="255" y1="56" x2="365" y2="56"/>
+            <rect class="ld-box" x="365" y="24" width="140" height="78" rx="6"/>
+            <text class="ld-lbl" x="435" y="46">TON — T1</text>
+            <text class="ld-sub" x="435" y="64">DB1 (Étamage)</text>
+            <text class="ld-addr" x="435" y="84">PT = T#15s</text>
+            <line class="ld-wire" x1="505" y1="56" x2="635" y2="56"/>
+            <text class="ld-lbl" x="655" y="25">X6 (MLH S4)</text><text class="ld-addr" x="655" y="39">%M1.6</text>
+            <path class="ld-sym" d="M 642 43 A 16 16 0 0 0 642 69"/><path class="ld-sym" d="M 668 43 A 16 16 0 0 1 668 69"/>
+            <text class="ld-coil-txt" x="655" y="60">S</text>
+            <line class="ld-wire" x1="675" y1="56" x2="855" y2="56"/>
+          </svg>
+        </div>
+        <div class="network-explain">
+          <strong>Explication :</strong> Déplacement <code>MDD</code> vers <code>S4 (%I1.3)</code>, descente <code>MLB</code> jusqu'à <code>S8</code>, immersion commandée par <code>TON T1</code> puis remontée <code>MLH</code> jusqu'à <code>S7</code>.
+        </div>
+      </article>
+
+      <!-- RÉSEAU 6 BAINS -->
+      <article class="network-card" id="bn-r6">
+        <div class="network-head">
+          <div class="network-title">
+            <span class="net-pill">BAINS — RÉSEAU 6</span>
+            <span>Séquence Rinçage 2 (S5) &amp; Temporisation T2</span>
+          </div>
+          <button type="button" class="test-toggle" onclick="toggleNet('bn-r6', this)">⚡ Mode test / Surligner actif</button>
+        </div>
+        <div class="svg-container">
+          <svg viewBox="0 0 880 130" xmlns="http://www.w3.org/2000/svg">
+            <line class="ld-rail" x1="25" y1="12" x2="25" y2="118"/>
+            <line class="ld-rail" x1="855" y1="12" x2="855" y2="118"/>
+            <line class="ld-wire" x1="25" y1="56" x2="105" y2="56"/>
+            <text class="ld-lbl" x="120" y="25">X6 · S7</text><text class="ld-addr" x="120" y="39">%I1.6</text>
+            <line class="ld-sym" x1="105" y1="43" x2="105" y2="69"/><line class="ld-sym" x1="135" y1="43" x2="135" y2="69"/>
+            <line class="ld-wire" x1="135" y1="56" x2="225" y2="56"/>
+            <text class="ld-lbl" x="240" y="25">S5 (Rinc. 2)</text><text class="ld-addr" x="240" y="39">%I1.4</text>
+            <line class="ld-sym" x1="225" y1="43" x2="225" y2="69"/><line class="ld-sym" x1="255" y1="43" x2="255" y2="69"/>
+            <line class="ld-wire" x1="255" y1="56" x2="365" y2="56"/>
+            <rect class="ld-box" x="365" y="24" width="140" height="78" rx="6"/>
+            <text class="ld-lbl" x="435" y="46">TON — T2</text>
+            <text class="ld-sub" x="435" y="64">DB2 (Rinçage 2)</text>
+            <text class="ld-addr" x="435" y="84">PT = T#10s</text>
+            <line class="ld-wire" x1="505" y1="56" x2="635" y2="56"/>
+            <text class="ld-lbl" x="655" y="25">X7 (MLH S5)</text><text class="ld-addr" x="655" y="39">%M1.7</text>
+            <path class="ld-sym" d="M 642 43 A 16 16 0 0 0 642 69"/><path class="ld-sym" d="M 668 43 A 16 16 0 0 1 668 69"/>
+            <text class="ld-coil-txt" x="655" y="60">S</text>
+            <line class="ld-wire" x1="675" y1="56" x2="855" y2="56"/>
+          </svg>
+        </div>
+        <div class="network-explain">
+          <strong>Explication :</strong> Même séquence en <code>S5 (%I1.4)</code> : descente <code>MLB → S8</code>, temporisation <code>TON T2</code> puis remontée <code>MLH → S7</code>.
+        </div>
+      </article>
+
+      <!-- RÉSEAU 7 BAINS -->
+      <article class="network-card" id="bn-r7">
+        <div class="network-head">
+          <div class="network-title">
+            <span class="net-pill">BAINS — RÉSEAU 7</span>
+            <span>Déchargement (S6) &amp; Attente du bouton de confirmation R</span>
+          </div>
+          <button type="button" class="test-toggle" onclick="toggleNet('bn-r7', this)">⚡ Mode test / Surligner actif</button>
+        </div>
+        <div class="svg-container">
+          <svg viewBox="0 0 880 115" xmlns="http://www.w3.org/2000/svg">
+            <line class="ld-rail" x1="25" y1="12" x2="25" y2="103"/>
+            <line class="ld-rail" x1="855" y1="12" x2="855" y2="103"/>
+            <line class="ld-wire" x1="25" y1="58" x2="135" y2="58"/>
+            <text class="ld-lbl" x="150" y="26">X7 · S6</text><text class="ld-addr" x="150" y="40">%I1.5</text>
+            <line class="ld-sym" x1="135" y1="45" x2="135" y2="71"/><line class="ld-sym" x1="165" y1="45" x2="165" y2="71"/>
+            <line class="ld-wire" x1="165" y1="58" x2="295" y2="58"/>
+            <text class="ld-lbl" x="310" y="26">S8 (Basse)</text><text class="ld-addr" x="310" y="40">%I1.7</text>
+            <line class="ld-sym" x1="295" y1="45" x2="295" y2="71"/><line class="ld-sym" x1="325" y1="45" x2="325" y2="71"/>
+            <line class="ld-wire" x1="325" y1="58" x2="455" y2="58"/>
+            <text class="ld-lbl" x="470" y="26">Bouton R</text><text class="ld-addr" x="470" y="40">%I2.0</text>
+            <line class="ld-sym" x1="455" y1="45" x2="455" y2="71"/><line class="ld-sym" x1="485" y1="45" x2="485" y2="71"/>
+            <line class="ld-wire" x1="485" y1="58" x2="635" y2="58"/>
+            <text class="ld-lbl" x="655" y="26">X8 (Retour)</text><text class="ld-addr" x="655" y="40">%M2.0</text>
+            <path class="ld-sym" d="M 642 45 A 16 16 0 0 0 642 71"/><path class="ld-sym" d="M 668 45 A 16 16 0 0 1 668 71"/>
+            <text class="ld-coil-txt" x="655" y="62">S</text>
+            <line class="ld-wire" x1="675" y1="58" x2="855" y2="58"/>
+          </svg>
+        </div>
+        <div class="network-explain">
+          <strong>Explication :</strong> Après l'arrivée en <code>S6 (%I1.5)</code> et la descente <code>S8 (%I1.7)</code>, le cycle attend l'appui de l'opérateur sur le bouton <code>R (%I2.0)</code> confirmant le retrait des pièces pour activer le retour <code>X8</code>.
+        </div>
+      </article>
+
+      <!-- RÉSEAU 8 BAINS : RETOUR & BOBINES DE SORTIE -->
+      <article class="network-card" id="bn-r8">
+        <div class="network-head">
+          <div class="network-title">
+            <span class="net-pill">BAINS — RÉSEAU 8</span>
+            <span>Retour vers S1 &amp; Regroupement des bobines de sortie (Q1.0 à Q1.3)</span>
+          </div>
+          <button type="button" class="test-toggle" onclick="toggleNet('bn-r8', this)">⚡ Mode test / Surligner actif</button>
+        </div>
+        <div class="svg-container">
+          <svg viewBox="0 0 880 235" xmlns="http://www.w3.org/2000/svg">
+            <line class="ld-rail" x1="25" y1="12" x2="25" y2="223"/>
+            <line class="ld-rail" x1="855" y1="12" x2="855" y2="223"/>
+            <!-- Ligne Q1.0 MDD -->
+            <line class="ld-wire" x1="25" y1="42" x2="180" y2="42"/>
+            <text class="ld-lbl" x="195" y="16">X2+X4+X5+X6</text>
+            <line class="ld-sym" x1="180" y1="30" x2="180" y2="54"/><line class="ld-sym" x1="210" y1="30" x2="210" y2="54"/>
+            <line class="ld-wire" x1="210" y1="42" x2="635" y2="42"/>
+            <text class="ld-lbl" x="655" y="16">MDD (Droite)</text><text class="ld-addr" x="655" y="29">%Q1.0</text>
+            <path class="ld-sym" d="M 642 30 A 13 13 0 0 0 642 54"/><path class="ld-sym" d="M 668 30 A 13 13 0 0 1 668 54"/>
+            <line class="ld-wire" x1="675" y1="42" x2="855" y2="42"/>
+            <!-- Ligne Q1.1 MDG -->
+            <line class="ld-wire" x1="25" y1="96" x2="180" y2="96"/>
+            <text class="ld-lbl" x="195" y="70">X8 · S7 · !S1</text>
+            <line class="ld-sym" x1="180" y1="84" x2="180" y2="108"/><line class="ld-sym" x1="210" y1="84" x2="210" y2="108"/>
+            <line class="ld-wire" x1="210" y1="96" x2="635" y2="96"/>
+            <text class="ld-lbl" x="655" y="70">MDG (Gauche)</text><text class="ld-addr" x="655" y="83">%Q1.1</text>
+            <path class="ld-sym" d="M 642 84 A 13 13 0 0 0 642 108"/><path class="ld-sym" d="M 668 84 A 13 13 0 0 1 668 108"/>
+            <line class="ld-wire" x1="675" y1="96" x2="855" y2="96"/>
+            <!-- Ligne Q1.2 MLH -->
+            <line class="ld-wire" x1="25" y1="150" x2="180" y2="150"/>
+            <text class="ld-lbl" x="195" y="124">X1+X4+X5+X6+X7</text>
+            <line class="ld-sym" x1="180" y1="138" x2="180" y2="162"/><line class="ld-sym" x1="210" y1="138" x2="210" y2="162"/>
+            <line class="ld-wire" x1="210" y1="150" x2="635" y2="150"/>
+            <text class="ld-lbl" x="655" y="124">MLH (Montée)</text><text class="ld-addr" x="655" y="137">%Q1.2</text>
+            <path class="ld-sym" d="M 642 138 A 13 13 0 0 0 642 162"/><path class="ld-sym" d="M 668 138 A 13 13 0 0 1 668 162"/>
+            <line class="ld-wire" x1="675" y1="150" x2="855" y2="150"/>
+            <!-- Ligne Q1.3 MLB -->
+            <line class="ld-wire" x1="25" y1="204" x2="180" y2="204"/>
+            <text class="ld-lbl" x="195" y="178">X3+Descentes+S1</text>
+            <line class="ld-sym" x1="180" y1="192" x2="180" y2="216"/><line class="ld-sym" x1="210" y1="192" x2="210" y2="216"/>
+            <line class="ld-wire" x1="210" y1="204" x2="635" y2="204"/>
+            <text class="ld-lbl" x="655" y="178">MLB (Descente)</text><text class="ld-addr" x="655" y="191">%Q1.3</text>
+            <path class="ld-sym" d="M 642 192 A 13 13 0 0 0 642 216"/><path class="ld-sym" d="M 668 192 A 13 13 0 0 1 668 216"/>
+            <line class="ld-wire" x1="675" y1="204" x2="855" y2="204"/>
+          </svg>
+        </div>
+        <div class="network-explain">
+          <strong>Explication :</strong> Regroupement propre des 4 bobines de sortie du palonnier (<code>%Q1.0 MDD</code>, <code>%Q1.1 MDG</code>, <code>%Q1.2 MLH</code>, <code>%Q1.3 MLB</code>) pour éviter toute double écriture de bobine dans le programme API.
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ONGLET 3 : TABLEAUX I/O SÉPARÉS                                       -->
+    <!-- ===================================================================== -->
+    <section id="tab-io" class="tab-panel">
+      <!-- TABLEAU 1 : VUE CHARIOT -->
+      <div class="card">
+        <h2>
+          <span>Tableau 1 — Vue Chariot (Convoyage)</span>
+          <span class="badge">FC1_Chariot / %I0 &amp; %Q0</span>
+        </h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nom (Mnémonique)</th>
+                <th>Adresse</th>
+                <th>Type</th>
+                <th>Rôle fonctionnel</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>DCY</code></td><td><code>%I0.0</code></td><td><span class="type-in">Entrée (Bool)</span></td><td>Départ de cycle : lance le déplacement du chariot vers la droite.</td></tr>
+              <tr><td><code>AU</code> (Arrêt d'urgence)</td><td><code>%I0.1</code></td><td><span class="type-in">Entrée (Bool)</span></td><td>Coupe immédiatement le déplacement du chariot (priorité sécurité).</td></tr>
+              <tr><td><code>GV</code></td><td><code>%I0.2</code></td><td><span class="type-in">Capteur (Bool)</span></td><td>Chariot en position de passage en grande vitesse.</td></tr>
+              <tr><td><code>PV</code></td><td><code>%I0.3</code></td><td><span class="type-in">Capteur (Bool)</span></td><td>Chariot en position de passage en petite vitesse (ralentissement).</td></tr>
+              <tr><td><code>FC</code></td><td><code>%I0.4</code></td><td><span class="type-in">Capteur (Bool)</span></td><td>Fin de course : arrêt du chariot au poste de prise en charge (S1).</td></tr>
+              <tr><td><code>M_En_Marche</code></td><td><code>%M0.0</code></td><td><span class="type-mem">Mémento (Bool)</span></td><td>Auto-maintien de la marche chariot entre <code>DCY</code> et <code>FC</code>.</td></tr>
+              <tr><td><code>M_Secu_Reset</code></td><td><code>%M0.7</code></td><td><span class="type-mem">Mémento (Bool)</span></td><td>Mémento de sécurité et réinitialisation sur <code>AU</code>.</td></tr>
+              <tr><td><code>Moteur_Chariot</code></td><td><code>%Q0.0</code></td><td><span class="type-out">Sortie (Bool)</span></td><td>Commande marche du moteur de translation du chariot (variateur).</td></tr>
+              <tr><td><code>Consigne_PV</code></td><td><code>%Q0.1</code></td><td><span class="type-out">Sortie (Bool)</span></td><td>Sélectionne la petite vitesse (démarrage et ralentissement).</td></tr>
+              <tr><td><code>Consigne_GV</code></td><td><code>%Q0.2</code></td><td><span class="type-out">Sortie (Bool)</span></td><td>Sélectionne la grande vitesse entre <code>GV</code> et <code>PV</code>.</td></tr>
+              <tr><td><code>Voyant_Vert</code></td><td><code>%Q0.3</code></td><td><span class="type-out">Sortie (Bool)</span></td><td>Voyant vert allumé pendant le déplacement du chariot.</td></tr>
+              <tr><td><code>Voyant_Rouge</code></td><td><code>%Q0.4</code></td><td><span class="type-out">Sortie (Bool)</span></td><td>Voyant rouge allumé lorsque le moteur est arrêté.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TABLEAU 2 : VUE BAINS & TEMPORISATIONS -->
+      <div class="card">
+        <h2>
+          <span>Tableau 2 — Vue Bains (Traitement de surface) &amp; Temporisations</span>
+          <span class="badge violet">FC2_Bains / %I1–%I2, %Q1 &amp; DB1–DB3</span>
+        </h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nom (Mnémonique)</th>
+                <th>Adresse / DB</th>
+                <th>Type</th>
+                <th>Rôle fonctionnel</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>S1</code></td><td><code>%I1.0</code></td><td><span class="type-in">Capteur (Bool)</span></td><td>Palonnier au poste de chargement.</td></tr>
+              <tr><td><code>S2</code></td><td><code>%I1.1</code></td><td><span class="type-in">Capteur (Bool)</span></td><td>Palonnier au-dessus du bain de décapage.</td></tr>
+              <tr><td><code>S3</code></td><td><code>%I1.2</code></td><td><span class="type-in">Capteur (Bool)</span></td><td>Palonnier au-dessus du bain de rinçage 1.</td></tr>
+              <tr><td><code>S4</code></td><td><code>%I1.3</code></td><td><span class="type-in">Capteur (Bool)</span></td><td>Palonnier au-dessus du bain d'étamage.</td></tr>
+              <tr><td><code>S5</code></td><td><code>%I1.4</code></td><td><span class="type-in">Capteur (Bool)</span></td><td>Palonnier au-dessus du bain de rinçage 2.</td></tr>
+              <tr><td><code>S6</code></td><td><code>%I1.5</code></td><td><span class="type-in">Capteur (Bool)</span></td><td>Palonnier au poste de déchargement.</td></tr>
+              <tr><td><code>S7</code></td><td><code>%I1.6</code></td><td><span class="type-in">Capteur (Bool)</span></td><td>Palonnier en position haute.</td></tr>
+              <tr><td><code>S8</code></td><td><code>%I1.7</code></td><td><span class="type-in">Capteur (Bool)</span></td><td>Palonnier en position basse.</td></tr>
+              <tr><td><code>R</code></td><td><code>%I2.0</code></td><td><span class="type-in">Entrée (Bool)</span></td><td>Bouton de confirmation : les pièces ont été déchargées.</td></tr>
+              <tr><td><code>MDD</code></td><td><code>%Q1.0</code></td><td><span class="type-out">Sortie (Bool)</span></td><td>Déplacement horizontal du palonnier vers la droite.</td></tr>
+              <tr><td><code>MDG</code></td><td><code>%Q1.1</code></td><td><span class="type-out">Sortie (Bool)</span></td><td>Déplacement horizontal du palonnier vers la gauche (retour).</td></tr>
+              <tr><td><code>MLH</code></td><td><code>%Q1.2</code></td><td><span class="type-out">Sortie (Bool)</span></td><td>Montée verticale du palonnier.</td></tr>
+              <tr><td><code>MLB</code></td><td><code>%Q1.3</code></td><td><span class="type-out">Sortie (Bool)</span></td><td>Descente verticale du palonnier.</td></tr>
+              <tr><td><code>T1</code></td><td><code>DB1 (TON)</code></td><td><span class="type-tmr">Temporisation</span></td><td>Immersion dans le bain d'étamage (<code>S4</code>).</td></tr>
+              <tr><td><code>T2</code></td><td><code>DB2 (TON)</code></td><td><span class="type-tmr">Temporisation</span></td><td>Immersion dans le décapage (<code>S2</code>) et dans le rinçage 2 (<code>S5</code>).</td></tr>
+              <tr><td><code>T3</code></td><td><code>DB3 (TON)</code></td><td><span class="type-tmr">Temporisation</span></td><td>Immersion dans le rinçage 1 (<code>S3</code>).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Schémas LADDER (Réseaux) — Mini-Projet M2 AII • Supervision Industrielle (Vue Chariot &amp; Vue Bains)
+    </footer>
+  </div>
+
+  <script>
+    // Changement d'onglet principal
+    function openTab(tabId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('#main-tabs button').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    // Mode test / Surligner actif sur chaque réseau LADDER
+    function toggleNet(cardId, btn) {
+      const card = document.getElementById(cardId);
+      const isOn = card.classList.toggle('energized');
+      btn.textContent = isOn ? '✓ Réseau actif (Éteindre)' : '⚡ Mode test / Surligner actif';
+    }
+  </script>
+</body>
+</html>
